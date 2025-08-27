@@ -1,0 +1,2 @@
+# monitoring-prometheus-deploy
+prometheus client监控本地node_exporter、metrics然后将数据发送至server prometheus存储展示，适用于k8s部署
