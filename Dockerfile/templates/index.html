@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>部署 Prometheus Client</title>
+    <script>
+        function confirmSubmit() {
+            // 弹出确认框
+            const isConfirmed = confirm("是否确认提交？");
+            // 如果用户点击“是”，提交表单；否则取消提交
+            return isConfirmed;
+        }
+    </script>
+</head>
+<body>
+    <h1>部署 Prometheus Client</h1>
+    <form method="POST" onsubmit="return confirmSubmit()">
+        <label for="server_ip">服务器 IP:</label>
+        <input type="text" id="server_ip" name="server_ip" required><br><br>
+
+        <label for="username">用户名:</label>
+        <input type="text" id="username" name="username" required><br><br>
+
+        <label for="password">密码:</label>
+        <input type="password" id="password" name="password" required><br><br>
+
+        <label for="data_dir">数据目录:</label>
+        <input type="text" id="data_dir" name="data_dir" required><br><br>
+
+        <label for="host_role">主机角色:</label>
+        <input type="text" id="host_role" name="host_role" required><br><br>
+
+        <label for="remote_host">远程主机[IP:Port]:</label>
+        <input type="text" id="remote_host" name="remote_host" required><br><br>
+
+        <button type="submit">提交</button>
+    </form>
+</body>
+</html>

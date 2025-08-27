@@ -1,0 +1,39 @@
+---
+- name: 部署 Prometheus Client
+  hosts: "{{ server_ip }}"
+  become: yes
+  vars:
+    ansible_ssh_extra_args: "-o StrictHostKeyChecking=no"
+    ansible_user: "{{ username }}"
+    ansible_ssh_pass: "{{ password }}"
+    data_dir: "{{ data_dir }}"
+    host_role: "{{ host_role }}"
+    remote_host: "{{ remote_host }}"
+  tasks:
+    - name: 复制 prometheus-client.tar.gz
+      copy:
+        src: ../prometheus-client.tar.gz
+        dest: "{{ data_dir }}/prometheus-client.tar.gz"
+
+    - name: 解压 prometheus-client.tar.gz
+      shell: |
+        cd {{ data_dir }}
+        tar -xf prometheus-client.tar.gz
+
+    - name: 修改 prometheus-prometheus.yaml
+      shell: |
+        cd {{ data_dir }}/prometheus-client
+        sed -i 's#clustername#{{ host_role }}#g' prometheus-prometheus.yaml
+        sed -i 's#10.100.100.100:30090#{{ remote_host }}#g' prometheus-prometheus.yaml
+
+    - name: 应用 Kubernetes 配置
+      shell: |
+        cd {{ data_dir }}/prometheus-client
+        kubectl apply -f setup/
+        sleep 5
+        kubectl apply -f ./
+
+    - name: 检查服务状态
+      shell: |
+        kubectl get pod -n monitoring
+
